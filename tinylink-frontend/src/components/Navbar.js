@@ -1,63 +1,96 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Navbar() {
+  const location = useLocation();
+
   return (
-    <>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div className="container-fluid">
-          <Link className="navbar-brand" to="/">
-            TinyLink
+    <nav className="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div className="container">
+
+        {/* LEFT — BRAND */}
+        <Link className="navbar-brand fw-bold fs-4" to="/">
+          Tiny<span style={{ color: "#0d6efd" }}>Link</span>
+        </Link>
+
+        {/* Mobile Toggle */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div className="collapse navbar-collapse" id="navbarNav">
+
+          {/* CENTER — NAV LINKS */}
+          <ul className="navbar-nav mx-auto gap-3">
+
+            <li className="nav-item">
+              <Link
+                className={`nav-link nav-link-custom ${location.pathname === "/" ? "active-link" : ""
+                  }`}
+                to="/"
+              >
+                Home
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <a
+                className="nav-link nav-link-custom"
+                href="https://tinylink-kis1.onrender.com/healthz"
+                target="_blank"
+              >
+                Healthz
+              </a>
+            </li>
+
+            <li className="nav-item">
+              <Link
+                className={`nav-link nav-link-custom ${location.pathname === "/add-link" ? "active-link" : ""
+                  }`}
+                to="/add-link"
+              >
+                Add Link
+              </Link>
+            </li>
+
+          </ul>
+
+          {/* RIGHT — CTA BUTTON */}
+          <Link
+            to="/add-link"
+            className="btn btn-primary px-4 py-2 fw-semibold shadow-sm"
+          >
+            + Create Link
           </Link>
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          <div className="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
-              <li className="nav-item">
-                <Link className="nav-link active" aria-current="page" to="/">
-                  Home
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <a
-                  className="nav-link active"
-                  href="https://tinylink-kis1.onrender.com/healthz"
-                >
-                  Healthz url
-                </a>
-              </li>
-
-              <li className="nav-item">
-                <Link className="nav-link active" to="/add-link">
-                  Add new link
-                </Link>
-              </li>
-            </ul>
-
-            {/* <form className="d-flex" role="search">
-              <input
-                className="form-control me-2"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button className="btn btn-outline-light" type="submit">Search</button>
-            </form> */}
-          </div>
         </div>
-      </nav>
-    </>
+      </div>
+
+      <style>
+        {`
+        .nav-link-custom {
+          font-weight: 500;
+          padding: 8px 14px;
+          border-radius: 6px;
+          transition: all .25s ease;
+        }
+        .nav-link-custom:hover {
+          background: rgba(13, 110, 253, 0.08);
+          color: #0d6efd !important;
+        }
+        .active-link {
+          color: #0d6efd !important;
+          background: rgba(13, 110, 253, 0.15);
+          border-radius: 6px;
+          font-weight: 600;
+        }
+        `}
+      </style>
+    </nav>
   );
 }
